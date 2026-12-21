@@ -1,0 +1,54 @@
+name: Crear APK de IgleLabs
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-android:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: IgleLabs-Desktop-Electron/iglelabs-desktop
+
+    steps:
+      - name: Descargar código
+        uses: actions/checkout@v4
+
+      - name: Configurar Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Configurar Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Configurar Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Instalar Capacitor
+        run: |
+          npm install @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7
+          echo '{"appId":"com.iglelabs.app","appName":"IgleLabs","webDir":"app"}' > capacitor.config.json
+
+      - name: Crear proyecto Android
+        run: |
+          npx cap add android
+          npx cap sync android
+
+      - name: Compilar APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Publicar APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: IgleLabs-Android-APK
+          path: IgleLabs-Desktop-Electron/iglelabs-desktop/android/app/build/outputs/apk/debug/app-debug.apk
