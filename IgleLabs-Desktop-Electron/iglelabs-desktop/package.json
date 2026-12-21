@@ -1,0 +1,65 @@
+{
+  "name": "iglelabs-desktop",
+  "version": "1.0.0",
+  "description": "Editor de carruseles de Instagram IgleLabs",
+  "author": "IgleLabs",
+  "license": "UNLICENSED",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build:win": "electron-builder --win nsis",
+    "build:mac": "electron-builder --mac dmg",
+    "build:all": "electron-builder --win nsis --mac dmg"
+  },
+  "devDependencies": {
+    "electron": "^39.2.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.iglelabs.desktop",
+    "productName": "IgleLabs",
+    "asar": true,
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "app/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "artifactName": "${productName}-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "IgleLabs"
+    },
+    "mac": {
+      "target": ["dmg"],
+      "icon": "build/icon.png",
+      "category": "public.app-category.graphics-design",
+      "artifactName": "${productName}-${version}-Mac.${ext}"
+    },
+    "fileAssociations": [
+      {
+        "ext": "ilabs",
+        "name": "Proyecto de IgleLabs",
+        "description": "Proyecto de IgleLabs",
+        "role": "Editor",
+        "icon": "build/ilabs-file.ico"
+      }
+    ]
+  }
+}
