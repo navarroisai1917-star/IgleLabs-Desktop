@@ -1,0 +1,36 @@
+
+name: Crear instalador IgleLabs
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+
+    steps:
+      - name: Descargar proyecto
+        uses: actions/checkout@v4
+
+      - name: Instalar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Instalar dependencias
+        run: npm install
+
+      - name: Crear instalador EXE
+        run: npm run build:win
+
+      - name: Guardar instalador
+        uses: actions/upload-artifact@v4
+        with:
+          name: IgleLabs-Windows
+          path: dist/*.exe
